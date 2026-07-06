@@ -733,6 +733,24 @@
       .proc-step { border-right: none; }
       .proc-step:nth-child(odd) { border-right: none; }
     }
+
+    @media (max-width: 768px) {
+      /* Hero logo */
+      .hero img[alt="PAINE Services"] { height: 80px !important; }
+
+      /* Partners section */
+      #partners { padding: 64px 24px !important; }
+      #partners > div:last-child { grid-template-columns: 1fr !important; }
+      #partners img[alt="Anytime Fitness"] { max-width: 160px !important; }
+
+      /* Routes video - bigger on mobile */
+      #routes { padding: 48px 16px !important; }
+      #routes > div:last-child { border-radius: 12px !important; }
+      #routes video { width: 100% !important; min-height: 220px; object-fit: cover; }
+
+      /* Trust bar */
+      div[style*="TRUSTED BY"] { padding: 20px 24px !important; }
+    }
   </style>
 </head>
 <body>
@@ -934,7 +952,7 @@
   <div class="section-tag">Coverage</div>
   <h2>Our routes</h2>
   <p class="section-sub">Active delivery routes we currently operate across the Greater Toronto Area and surrounding regions.</p>
-  <div style="border-radius:16px; overflow:hidden; border:0.5px solid var(--border); max-width:900px;">
+  <div style="border-radius:16px; overflow:hidden; border:0.5px solid var(--border); max-width:100%;">
     <video autoplay muted loop playsinline style="width:100%; display:block;">
       <source src="RoutesToronto.mp4" type="video/mp4">
     </video>
