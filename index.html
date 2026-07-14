@@ -1070,24 +1070,28 @@
       </div>
     </div>
 
-    <div class="contact-form">
+    <form class="contact-form" id="quoteForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="5fd3fa50-e21c-4d82-a047-5bfd0b20186a">
+      <input type="hidden" name="subject" value="New quote request — Paine Services website">
+      <input type="hidden" name="from_name" value="Paine Services Website">
+      <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
       <div class="form-2col">
         <div class="form-row">
           <label>Company name</label>
-          <input type="text" placeholder="Acme Corp">
+          <input type="text" name="company" placeholder="Acme Corp" required>
         </div>
         <div class="form-row">
           <label>Your name</label>
-          <input type="text" placeholder="Jane Smith">
+          <input type="text" name="name" placeholder="Jane Smith" required>
         </div>
       </div>
       <div class="form-row">
         <label>Email</label>
-        <input type="email" placeholder="you@company.com">
+        <input type="email" name="email" placeholder="you@company.com" required>
       </div>
       <div class="form-row">
         <label>Type of product</label>
-        <select>
+        <select name="product_type" required>
           <option>Vending / food and beverage</option>
           <option>Medical supplies</option>
           <option>Apparel and fashion</option>
@@ -1098,10 +1102,11 @@
       </div>
       <div class="form-row">
         <label>Message</label>
-        <textarea placeholder="Tell us about your delivery needs, frequency, and locations…"></textarea>
+        <textarea name="message" placeholder="Tell us about your delivery needs, frequency, and locations…" required></textarea>
       </div>
-      <button class="form-submit">Send message</button>
-    </div>
+      <button class="form-submit" type="submit">Send message</button>
+      <p id="formStatus" role="status" style="display:none; margin-top:14px; text-align:center; font-size:14px;"></p>
+    </form>
   </div>
 </section>
 
@@ -1116,6 +1121,39 @@
   <div class="footer-copy">Transportation and Logistics Services · Ontario, Canada · © 2026</div>
 </footer>
 
+  <script>
+    document.getElementById('quoteForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var form = this;
+      var button = form.querySelector('.form-submit');
+      var status = document.getElementById('formStatus');
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      status.style.display = 'none';
+      try {
+        var response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        var result = await response.json();
+        if (result.success) {
+          form.reset();
+          status.style.color = '#3aad6b';
+          status.textContent = 'Thank you! Your request was sent — we\'ll reply within 24 hours.';
+        } else {
+          status.style.color = '#d9534f';
+          status.textContent = 'Something went wrong. Please try again or email us directly.';
+        }
+      } catch (err) {
+        status.style.color = '#d9534f';
+        status.textContent = 'Could not send the message. Please check your connection and try again.';
+      }
+      status.style.display = 'block';
+      button.disabled = false;
+      button.textContent = 'Send message';
+    });
+  </script>
   <script src="//code.tidio.co/eoo0y1qtddrerlxiittkiigjygs0ue5u.js" async></script>
 </body>
 </html>
